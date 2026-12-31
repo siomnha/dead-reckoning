@@ -23,7 +23,7 @@ This is a small MATLAB simulation example of 3D UAV state estimation that cmpare
 
 ![3D position error over time for IMU-only dead reckoning and LiDAR–inertial EKF](assets/position-error.webp)
 
-In the illustrated simulation, IMU-only position error grows to approximately **108 m** by the end of the trajectory. The LiDAR–inertial EKF error remains close to zero at the scale of the plot, demonstrating the effect of landmark-based corrections on accumulated inertial drift.
+IMU-only position error grows to approximately **108 m** by the end of the trajectory. The LiDAR–inertial EKF error constantly correcting itself and remains close to zero at the scale of the plot, demonstrating the effect of landmark-based corrections on accumulated inertial drift.
 
 These are illustrative simulation results using synthetic observations and known landmark correspondences. They do not establish real-world positioning accuracy or validate a full LiDAR mapping and odometry system.
 
