@@ -43,5 +43,3 @@ dead_reckoning
 ```
 
 The script generates an animated 3D trajectory, static trajectory and error plots, a geographic map, and simulated IMU measurements. It does not require MATLAB's `dreckon` function.
-
-Edit the waypoint matrix, `sampleTime`, `imuParams`, and `lioParams` at the top of [`dead_reckoning.m`](dead_reckoning.m) to explore different scenarios. The default model uses gravity-compensated acceleration and a local spherical-Earth approximation for short routes.
