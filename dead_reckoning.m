@@ -5,7 +5,8 @@
 % gyroscope angular velocity updates attitude, and body-frame accelerometer measurements
 % update velocity and position.
 
-clear; clc;
+% Set deadReckoningHeadless = true in the caller to skip all graphics.
+showGraphics = ~exist('deadReckoningHeadless', 'var') || ~deadReckoningHeadless;
 
 %% Timestamped UAV trajectory control points: [time_s, latitude_deg, longitude_deg, altitude_m]
 trajectory = [
@@ -93,13 +94,17 @@ lioError = vecnorm(flightLog.lioENU - flightLog.referenceENU, 2, 2);
 comparison = table(flightLog.time(end), pureImuError(end), lioError(end), ...
     mean(flightLog.lidarMatchedLandmarkCount), ...
     'VariableNames', {'final_time_s','pure_imu_final_error_m','lio_final_error_m','mean_matched_landmarks'});
+comparison.pure_imu_rmse_m = sqrt(mean(pureImuError.^2));
+comparison.lio_rmse_m = sqrt(mean(lioError.^2));
 disp(comparison);
 
 %% Animate the UAV flying the trajectory over time
-animateFlightTrajectory(flightLog, trajectoryModel, landmarksENU, animationSpeedup);
+if showGraphics
+    animateFlightTrajectory(flightLog, trajectoryModel, landmarksENU, animationSpeedup);
+end
 
 %% Optional static summary plots after the animation
-if showStaticPlots
+if showGraphics && showStaticPlots
     figure('Name', '3-D Curved IMU Dead Reckoning');
     plot3(flightLog.referenceENU(:,1), flightLog.referenceENU(:,2), flightLog.referenceENU(:,3), ...
         '--', 'LineWidth', 1.4, 'DisplayName', 'Curved reference trajectory');
