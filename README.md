@@ -6,8 +6,8 @@ This is a small MATLAB simulation example of 3D UAV state estimation that cmpare
 
 ## Overview
 
-- **Trajectory generation** — cubic Hermite interpolation of timestamped waypoints in a local East–North–Up (ENU) frame.
-- **Inertial navigation** — sample-by-sample attitude, velocity and position propagation from simulated gyroscope and accelerometer measurements with configurable bias and noise.
+- **Trajectory generation** — cubic Hermite interpolation of timestamped waypoints in local ENU frame.
+- **Inertial navigation** — attitude, velocity and position propagation from simulated gyroscope and accelerometer measurements with configurable bias and noise.
 - **LiDAR–inertial fusion** — EKF correction of position, velocity and attitude using residuals from observations of known 3D landmarks.
 - **Evaluation** — comparison against the reference trajectory, including position error over time, final error and animated 3D playback.
 
