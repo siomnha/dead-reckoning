@@ -1,6 +1,30 @@
-# dead-reckoning
+# UAV dead reckoning in MATLAB
 
 This repository contains a MATLAB example of curved, time-stepped 3-D IMU and lidar-inertial odometry (LIO) dead reckoning for a UAV.
+
+## Quick start
+
+From the repository directory, run `dead_reckoning` in MATLAB for the animated demo.
+To run without figures or map tiles and save the summary in your current directory:
+
+```matlab
+deadReckoningHeadless = true;
+dead_reckoning
+writetable(comparison, 'comparison.csv')
+clear deadReckoningHeadless
+```
+
+The script writes variables into the current workspace and seeds the random
+generator with 7. The default route spans 245 seconds with 246 samples.
+The final error measures the last sample only. Each RMSE column measures
+the square root of the sample mean of squared 3-D position distances in
+metres, including the initial sample. Both estimates use the same reference.
+The lidar model assumes known landmark correspondences and uses synthetic
+observations. These metrics describe the simulated route only.
+
+Run `check_dead_reckoning` in MATLAB or `matlab -batch "check_dead_reckoning"`
+from a terminal to check the default time grid, waypoint interpolation,
+landmark availability, finite positions and both error summaries without graphics.
 
 ## What the script does
 
@@ -80,7 +104,7 @@ playbackInRealTime = true;
 
 With that option enabled, each simulation update calls `pause(dt)` before the next sample is processed.
 
-## Run
+## Interactive outputs
 
 Open MATLAB in this directory and run:
 
