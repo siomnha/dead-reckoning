@@ -1,6 +1,6 @@
 # UAV Dead Reckoning and LiDAR–Inertial Odometry
 
-A MATLAB simulation of 3D UAV state estimation that compares IMU-only dead reckoning with LiDAR–inertial fusion using a 9-state error-state Extended Kalman Filter (EKF).
+This is a small MATLAB simulation example of 3D UAV state estimation that cmpares IMU-only dead reckoning with LiDAR-inertial odometry using a 9 state error state EKF.
 
 ![3D reference, IMU-only and LiDAR–inertial EKF trajectories](assets/trajectory-comparison.webp)
 
